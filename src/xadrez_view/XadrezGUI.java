@@ -21,16 +21,21 @@ import xadrez_modelo.Bispo;
 import xadrez_Dao.Logica_jogo;
 import xadrez_view.Xadrez_componente;
 
+/**@author guilherme augusto
+ * classe que implementa o metodo main do jogo e sua interface.
+ */
 public class XadrezGUI extends JFrame{
-	
+	/**instancia o objeto jogo da classe logica_jogo, uma matriz de botoes para criar a interface grafica e um hashmap de peças com um unicode que ira representar seus icones dentro do jogo.
+	 * 
+	 */
 	private final Xadrez_componente[][] squares = new Xadrez_componente[8][8];
 	private final Logica_jogo jogo = new Logica_jogo();
 	private final Map<Class<? extends Peça>, String> mapa_peça = new HashMap<>() {
 		{
 		put(Peao.class, "\u265F");
 		put(Torre.class, "\u265C");
-		put(Bispo.class, "\u265E");
-		put(Cavaleiro.class, "\u265D");
+		put(Bispo.class, "\u265D");
+		put(Cavaleiro.class, "\u265E");
 		put(Rei.class, "\u265B");
 		put(Rainha.class, "\u265A");
 		}
@@ -45,7 +50,9 @@ public class XadrezGUI extends JFrame{
 		pack();
 		setVisible(true);
 	}
-	
+	/**inicializa o tabuleiro e a interface grafica.
+	 * 
+	 */
 	private void inicializar_tab() {
 		for (int l = 0; l < squares.length; l++) {
 			for (int c = 0; c < squares[l].length; c++) {
@@ -63,7 +70,9 @@ public class XadrezGUI extends JFrame{
 		}
 		atualizar_tab();
 	}
-	
+	/**atualiza o estado de jogo.
+	 * 
+	 */
 	private void atualizar_tab() {
 		Tabuleiro tabuleiro = jogo.gettab();
 		for (int l = 0; l < 8; l++) {
@@ -79,7 +88,11 @@ public class XadrezGUI extends JFrame{
 			}
 		}
 	}
-	
+	/**metodo que realiza mudanças no tabuleiro apos cada jogada dos jogadore e trata os cliques na interface.
+	 * 
+	 * @param lin
+	 * @param col
+	 */
 	private void manusear_cliques(int lin, int col) {
 		Boolean destaque = jogo.tratarclique(lin, col);
 		limpar_destaque();
@@ -92,7 +105,9 @@ public class XadrezGUI extends JFrame{
 		}
 		atualizar_tab();
 	}
-	
+	/**representa o estado de jogo.
+	 * 
+	 */
 	private void estado_jogo() {
 		Corpeça jogador = jogo.cor_jogador_atual();
 		Boolean check = jogo.check(jogador);
@@ -100,14 +115,19 @@ public class XadrezGUI extends JFrame{
 			JOptionPane.showMessageDialog(this, jogador + "esta em cheque");
 		}
 	}
-	
+	/**destaca os movimentos possiveis de uma peça
+	 * 
+	 * @param posição
+	 */
 	private void destacar_mov_validos(Posição posição) {
 		List<Posição> movs_legais = jogo.get_movimentos_legais(posição);
 		for (Posição mov: movs_legais) {
 			squares[mov.getLinha()][mov.getColuna()].setBackground(Color.GREEN);
 		}
 	}
-	
+	/**auto-explicatorio
+	 * 
+	 */
 	private void limpar_destaque() {
 		for (int l = 0; l < 8; l++) {
 			for (int c = 0; c < 8; c++) {
@@ -115,7 +135,9 @@ public class XadrezGUI extends JFrame{
 			}
 		}
 	}
-	
+	/**adiciona um menu com a opção de reiniciar o jogo.
+	 * 
+	 */
 	private void addreset() {
 		JMenuBar MenuBar = new JMenuBar();
 		JMenu jogoMenu = new JMenu("jogo");
@@ -125,12 +147,14 @@ public class XadrezGUI extends JFrame{
 		MenuBar.add(jogoMenu);
 		setJMenuBar(MenuBar);
 	}
-	
+	/*reinicia o jogo*/
 	private void reset() {
 		jogo.reset();
 		atualizar_tab();
 	}
-	
+	/**verifica se ocorreu um chequemate e encerra o jogo.
+	 * 
+	 */
 	private void game_over() {
 		if (jogo.checkmate(jogo.cor_jogador_atual())) {
 			int resposta = JOptionPane.showConfirmDialog(this, "checkmate, quer jogar denovo?", "game over",  JOptionPane.YES_NO_OPTION);{

@@ -1,5 +1,9 @@
 package xadrez_modelo;
 
+/** objeto membro da classe peça usado para pegar as coordenadas da peça no tabuleiro.
+ * 
+ */
+
 public class Posição {
 	private int linha;
 	private int coluna;

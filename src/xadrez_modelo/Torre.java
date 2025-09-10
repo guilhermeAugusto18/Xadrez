@@ -1,15 +1,23 @@
 package xadrez_modelo;
 
 
+/**classe que representa a torre no tabuleiro e implementa a logica de seus movimentos
+ * 
+ */
 public class Torre extends Peça{
 	public Torre(Posição posição, Corpeça cor) {
 		super(posição, cor);
 	}
 
 	
+	/**@return retorna um valor bool ditando se o movimento e valido ou nao.
+	  * @param nova_pos
+	  * @param tabuleiro
+	  * 
+	  */
 	public boolean movlegal(Posição nova_pos, Peça[][] tabuleiro) {
 		if (posição.getLinha() == nova_pos.getLinha()) {
-			int c_inicio = Math.min(posição.getColuna(), nova_pos.getColuna() + 1);
+			int c_inicio = Math.min(posição.getColuna(), nova_pos.getColuna()) + 1;
 			int c_fim = Math.max(posição.getColuna(), nova_pos.getColuna());
 			for (int i = c_inicio; i < c_fim; i++) {
 				if (tabuleiro[posição.getLinha()][i] != null) {

@@ -1,14 +1,21 @@
 package xadrez_modelo;
 
 
+/** classe que representa o peao no tabuleiro e implementa a logica de seus movimentos
+ * 
+ */
 public class Peao extends Peça{
 	public Peao (Posição posição, Corpeça cor) {
 		super (posição, cor);
 	}
 
+	/**@return retorna um valor bool ditando se o movimento e valido ou nao.
+	  * @param nova_pos
+	  * @param tabuleiro
+	  */
 	public boolean movlegal(Posição nova_pos, Peça[][] tabuleiro) {
 		int frente = cor == Corpeça.WHITE ? -1 : 1;
-		int linhadif = (nova_pos.getLinha() - posição.getLinha() * frente);
+		int linhadif = ((nova_pos.getLinha() - posição.getLinha()) * frente);
 		int coldif = (nova_pos.getColuna() - posição.getColuna());
 		if (coldif == 0 && linhadif == 1 && tabuleiro[nova_pos.getLinha()][nova_pos.getColuna()] == null) {
 			return true;

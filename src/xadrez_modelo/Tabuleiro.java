@@ -1,5 +1,9 @@
 package xadrez_modelo;
 
+/**uma classe contendo a matriz de peças que ira representar o jogo de xadrez 
+ * 
+ */
+
 public class Tabuleiro {
 	private Peça[][] tabuleiro;
 
@@ -22,6 +26,10 @@ public class Tabuleiro {
 			peça.setposicao(new Posição(lin, col));
 		}
 	}
+	
+	/**instancia a configuração inicial do tabuleiro
+	 * 
+	 */
 	
 	private void setup_tab() {
 		tabuleiro[0][0] = new Torre(new Posição(0,0), Corpeça.BLACK);
@@ -46,6 +54,11 @@ public class Tabuleiro {
 			tabuleiro[6][i] = new Peao(new Posição(6,i), Corpeça.WHITE);
 		}
 	}
+	/**realiza os movimentos das peças dentro do jogo.
+	 * 
+	 * @param inicio
+	 * @param fim
+	 */
 	public void movimento (Posição inicio, Posição fim) {
 		if (tabuleiro[inicio.getLinha()][inicio.getColuna()] != null && tabuleiro[inicio.getLinha()][inicio.getColuna()].movlegal(fim, tabuleiro)) {
 			tabuleiro[fim.getLinha()][fim.getColuna()] = tabuleiro[inicio.getLinha()][inicio.getColuna()];

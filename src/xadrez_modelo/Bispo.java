@@ -1,10 +1,18 @@
 package xadrez_modelo;
 
+/**classe que representa o bispo no tabuleiro e implementa a logica de seus movimentos
+ * 
+ */
+
 public class Bispo extends Peça{
 	public Bispo(Posição posição, Corpeça cor) {
 		super(posição, cor);
 	}
 
+	 /**@return retorna um valor bool ditando se o movimento e valido ou nao.
+	  * @param nova_pos
+	  * @param tabuleiro
+	  */
 	public boolean movlegal(Posição nova_pos, Peça[][] tabuleiro) {
 		int l_dif = Math.abs(posição.getLinha() - nova_pos.getLinha());
 		int c_dif = Math.abs(posição.getColuna() - nova_pos.getColuna());
@@ -16,7 +24,7 @@ public class Bispo extends Peça{
 		int passos = l_dif - 1;
 		
 		for (int i = 1; i <= passos; i++) {
-			if (tabuleiro[posição.getLinha() + 1 * l_passos][posição.getColuna() + 1 * c_passos] != null) {
+ 			if (tabuleiro[posição.getLinha() + i * l_passos][posição.getColuna() + i * c_passos] != null) {
 				return false;
 			}
 		}

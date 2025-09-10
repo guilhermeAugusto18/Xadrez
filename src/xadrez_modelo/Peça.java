@@ -1,5 +1,10 @@
 package xadrez_modelo;
 
+/**
+ *  esta e a classe abstrata peça, da qual todas as classes representando as peças de xadrez herdam.
+ *  possui os atributos posição (Posição(objeto) e corpeça(cor) e um metodo booleano abstrato movlegal para verificar se um movimento de uma peça e legal
+ */
+
 public abstract class Peça {
 	
 	protected Posição posição;

@@ -2,7 +2,9 @@ package xadrez_view;
 
 import javax.swing.*;
 import java.awt.*;
-
+/**classe que representa os botoes que irão preencher o tabuleiro do jogo.
+ * 
+ */
 public class Xadrez_componente extends JButton{
 	private int linha;
 	private int coluna;
@@ -12,7 +14,9 @@ public class Xadrez_componente extends JButton{
 		this.coluna = coluna;
 		init_botao();
 	}
-	
+	/**inicializa os botoes.
+	 * 
+	 */
 	private void init_botao() {
 		setPreferredSize(new Dimension(64, 64));
 		if ((linha + coluna) % 2 == 0) {

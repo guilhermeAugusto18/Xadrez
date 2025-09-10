@@ -9,7 +9,10 @@ import xadrez_modelo.Rei;
 import java.util.ArrayList;
 import java.util.List;
 
-
+/**classe responsavel por aplicar a logica do jogo.
+ * @author guilherme augusto
+ * 
+ */
 public class Logica_jogo {
 	private Boolean turnobranco = true;
 	private Tabuleiro tabuleiro;
@@ -18,20 +21,29 @@ public class Logica_jogo {
 	public Logica_jogo() {
 		this.tabuleiro = new Tabuleiro();
 	}
-	
+	/**
+	 * realiza a jogada de um jogador. desde que seja um movimento legal
+	 * @param inicio: utilizado varias vezes, indica uma posição inicial de uma peça no tabuleiro
+	 * @param fim: utilizado varias vezes indica uma posição destino de uma peça no tabuleiro
+	 * @return
+	 */
 	public Boolean jogada(Posição inicio, Posição fim) {
 		Peça jogada = tabuleiro.getpeça(inicio.getLinha(), inicio.getColuna());
 		if (jogada == null || jogada.getpeçacor() != (turnobranco ? Corpeça.WHITE : Corpeça.BLACK)) {
 			return false;
 		}
-		if (jogada.movlegal(fim, tabuleiro.gettabuleiro())) {
+		if (isintabuleiro(fim) && jogada.movlegal(fim, tabuleiro.gettabuleiro())) {
 			tabuleiro.movimento(inicio, fim);
 			turnobranco = !turnobranco;
 			return true;
 		}
 		return false;
 	}
-	
+	/**procura o rei do adversario no tabuleiro e verifica se a jogada anterior o poe em cheque.
+	 * 
+	 * @param correi: cor da peça reiS
+	 * @return
+	 */
 	public boolean check(Corpeça correi) {
 		Posição p_rei = acharrei(correi);
 		for (int l = 0; l < tabuleiro.gettabuleiro().length; l++) {
@@ -46,7 +58,11 @@ public class Logica_jogo {
 		}
 		return false;
 	}
-	
+	/**metodo usado para procurar o rei no tabuleiro
+	 * 
+	 * @param cor (auto-explicatorio)
+	 * @return
+	 */
 	public Posição acharrei(Corpeça cor) {
 		for (int l = 0; l < tabuleiro.gettabuleiro().length; l++) {
 			for (int c = 0; c < tabuleiro.gettabuleiro()[l].length; c++) {
@@ -58,11 +74,21 @@ public class Logica_jogo {
 		}
 		throw new RuntimeException("rei sumido?!");
 	}
-	
+	/**
+	 * verifica se uma peça esta dentro do tabuleiro. usada para impedir jogadas fora da matriz.
+	 * @param posição: indica uma posição especifica dentro do tabuleiro, utilizado varias vezes na classe.
+	 * @return
+	 */
 	public Boolean isintabuleiro(Posição posição) {
 		return posição.getLinha() >= 0 && posição.getLinha() < tabuleiro.gettabuleiro().length && posição.getColuna() >= 0 && posição.getColuna() < tabuleiro.gettabuleiro()[0].length;
 	}
-	
+	/**metodo usado para verificar se o rei esta em cheque.
+	 * 
+	 * @param correi
+	 * @param inicio
+	 * @param destino
+	 * @return
+	 */
 	public Boolean seracheck(Corpeça correi, Posição inicio, Posição destino) {
 		Peça temp = tabuleiro.getpeça(destino.getLinha(), destino.getColuna());
 		tabuleiro.setpeça(destino.getLinha(), destino.getColuna(), tabuleiro.getpeça(inicio.getLinha(), inicio.getColuna()));
@@ -74,7 +100,11 @@ public class Logica_jogo {
 		
 		return emcheck;
 	}
-	
+	/**metodo usado para verificar se ocorreu um chequemate.
+	 * 
+	 * @param correi
+	 * @return
+	 */
 	public boolean checkmate (Corpeça correi) {
 		if (!check(correi)) {
 			return false;
@@ -99,12 +129,17 @@ public class Logica_jogo {
 	public Tabuleiro gettab() {
 		return this.tabuleiro;
 	}
-	
+	/**reinicia o tabuleiro.
+	 * 
+	 */
 	public void reset() {
 		this.tabuleiro = new Tabuleiro();
 		this.turnobranco = true;
 	}
-	
+	/**pega a cor do jogador atual.
+	 * 
+	 * @return
+	 */
 	public Corpeça cor_jogador_atual() {
 		return turnobranco ? Corpeça.WHITE : Corpeça.BLACK;
 	}
@@ -112,7 +147,12 @@ public class Logica_jogo {
 	public Boolean esta_selecionado() {
 		return pos_selecionada != null;
 	}
-	
+	/**metodo que trata os cliques do mouse nas peças que o jogador selecionar.
+	 * 
+	 * @param linha do tabuleiro
+	 * @param coluna do tabuleiro
+	 * @return
+	 */
 	public boolean tratarclique(int linha, int coluna) {
 		if (pos_selecionada == null) {
 			Peça peca_selecionada = tabuleiro.getpeça(linha, coluna);
@@ -128,7 +168,11 @@ public class Logica_jogo {
 		}
 		return false;
 	}
-	
+	/**metodo que cria uma lista com os movimentos legais de cada peça no tabuleiro
+	 * 
+	 * @param posição
+	 * @return
+	 */
 	public List<Posição> get_movimentos_legais(Posição posição){
 		Peça peça_selecionada = tabuleiro.getpeça(posição.getLinha(), posição.getColuna());
 		if (peça_selecionada == null) {
@@ -158,7 +202,12 @@ public class Logica_jogo {
 		return movs_legais;
 		
 	}
-	
+	/**metodo que realiza movimentos em linha para o bispo, torre, cavaleiro e rainha.
+	 * 
+	 * @param posição
+	 * @param direcao de uma peça
+	 * @param movs_legais: lista dos movimento legais de uma peça.
+	 */
 	private void movs_linha(Posição posição, int direcao[][], List<Posição> movs_legais) {
 		for (int[] d : direcao) {
 			Posição nova_pos = new Posição(posição.getLinha(), posição.getColuna() + d[1]);
@@ -176,7 +225,12 @@ public class Logica_jogo {
 			
 		}
 	}
-	
+	/**metodo que implementa movimentos de um quadrado para o rei
+	 * 
+	 * @param posição
+	 * @param mov: peça a ser movimentada.
+	 * @param movs_legais
+	 */
 	private void movs_unicos(Posição posição, int[][] mov, List<Posição> movs_legais) {
 		for (int[] m : mov) {
 			Posição nova_pos = new Posição(posição.getLinha(), posição.getColuna() + m[1]);
@@ -185,7 +239,12 @@ public class Logica_jogo {
 			}
 		}
 	}
-	
+	/**metodo que implementa os movimentos de um peao.
+	 * 
+	 * @param posição
+	 * @param cor
+	 * @param movs_legais
+	 */
 	private void movs_peao(Posição posição, Corpeça cor, List<Posição> movs_legais) {
 		int direcao = cor == Corpeça.WHITE ? -1 : 1;
 		Posição nova_pos = new Posição(posição.getLinha() + direcao, posição.getColuna());

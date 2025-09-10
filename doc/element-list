@@ -1,0 +1,4 @@
+module:xadrez
+xadrez_Dao
+xadrez_modelo
+xadrez_view
